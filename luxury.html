@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WRAITH MEDIA</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------------------------------------------------------
+   GLOBAL STYLING
+--------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f7f4ef;
+  color: #1a1a1a;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 0.5px;
+}
+
+section {
+  padding: 120px 10vw;
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1.2s ease;
+}
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------
+   NAVBAR
+--------------------------------------------------------- */
+nav {
+  width: 100%;
+  padding: 22px 10vw;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(18px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e6e2da;
+  position: fixed;
+  top: 0;
+  z-index: 999;
+}
+
+nav ul {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+nav li {
+  cursor: pointer;
+  transition: 0.2s;
+}
+nav li:hover {
+  color: #c47027;
+}
+
+.logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  letter-spacing: 3px;
+}
+
+/* ---------------------------------------------------------
+   HERO WITH VIDEO
+--------------------------------------------------------- */
+#hero {
+  position: relative;
+  height: 100vh; /* Full screen */
+  width: 100vw;  /* Full width */
+  padding: 0 !important; /* REMOVE ALL PADDING */
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Makes video fill container perfectly */
+#hero video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* IMPORTANT */
+  transform: translate(-50%, -50%);
+}
+
+#hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.6));
+}
+
+#hero .content {
+  position: absolute;
+  bottom: 120px;
+  left: 10vw;
+  max-width: 650px;
+  color: white;
+}
+
+#hero h1 {
+  font-size: 56px;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+#hero p {
+  opacity: 0.9;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.no-padding {
+  padding: 0 !important;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 1px solid white;
+  color: white;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: white;
+  color: black;
+}
+
+/* ---------------------------------------------------------
+   EDITORIAL
+--------------------------------------------------------- */
+.editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 900px;
+}
+
+.editorial h2 {
+  font-size: 42px;
+  font-weight: 500;
+}
+
+.editorial p {
+  font-size: 20px;
+  line-height: 1.75;
+  color: #3a3a3a;
+}
+
+/* ---------------------------------------------------------
+   GRID
+--------------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.08);
+  transition: 0.4s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 10px 28px rgba(0,0,0,0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 28px;
+}
+.card-content h3 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+.card-content p {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   CONTACT FORM
+--------------------------------------------------------- */
+form {
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 16px;
+  background: white;
+  border: 1px solid #d8d4cd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+input:focus, textarea:focus {
+  border-color: #c47027;
+}
+
+button.submit {
+  width: 200px;
+  padding: 14px;
+  border: 1px solid #c47027;
+  background: transparent;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #c47027;
+  transition: 0.3s;
+  cursor: pointer;
+}
+button.submit:hover {
+  background: #c47027;
+  color: white;
+}
+
+/* ---------------------------------------------------------
+   FOOTER
+--------------------------------------------------------- */
+footer {
+  background: white;
+  padding: 40px 10vw;
+  border-top: 1px solid #e6e2da;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+@media (max-width: 1020px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  #hero h1 {
+    font-size: 40px;
+  }
+  nav ul {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------------------------------------------------------
+     NAVBAR
+--------------------------------------------------------- -->
+<nav>
+  <div class="logo">WRAITH MEDIA</div>
+  <ul>
+    <li onclick="scrollToSection('hero')">Home</li>
+    <li onclick="scrollToSection('about')">About</li>
+    <li onclick="scrollToSection('services')">Services</li>
+    <li onclick="scrollToSection('talent')">Talent</li>
+    <li onclick="scrollToSection('contact')">Contact</li>
+  </ul>
+</nav>
+
+<!-- ---------------------------------------------------------
+     HERO SECTION
+--------------------------------------------------------- -->
+<section id="hero">
+  <video autoplay muted loop playsinline>
+    <source src="https://www.pexels.com/download/video/2249630/" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+
+  <div class="content fade">
+    <h1>Pioneering the Future of Talent Management<br>for the World's Leading Creators.</h1>
+    <p>Where luxury, influence, and innovation converge.</p>
+    <a class="btn" onclick="scrollToSection('about')">Discover More</a>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------
+     ABOUT
+--------------------------------------------------------- -->
+<section id="about" class="fade">
+  <div class="editorial">
+    <h2>Crafting Influence with Intention</h2>
+    <p>
+      Wraith Media excels in propelling influencers to extraordinary heights through exceptional talent management.  
+      <br><br>
+      As of September 2025, our creators collectively surpass <strong>10,000 followers</strong> and have accumulated over <strong>10,000,000 views</strong> across gaming, education, music, vlogging, and more.  
+      <br><br>
+      Through strategic growth, premium brand partnerships, and elevated creative direction, we transform creators into icons.
+    </p>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------
+     SERVICES
+--------------------------------------------------------- -->
+<section id="services" class="fade">
+  <h2 style="font-size:40px; margin-bottom:40px;">Our Expertise</h2>
+
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>Talent Management</h3>
+        <p>Precision-driven creator representation engineered for long-term excellence.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526948140400-94d6a4c102b0?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>Brand Partnerships</h3>
+        <p>Elite collaborations with world-renowned brands and global luxury houses.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526948128573-bc39b3c1a32a?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>Creative Direction</h3>
+        <p>Luxury storytelling, aesthetic refinement, and visionary narrative crafting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------
+     TALENT
+--------------------------------------------------------- -->
+<section id="talent" class="fade">
+  <h2 style="font-size:40px; margin-bottom:40px;">Featured Talent</h2>
+
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>The Innovator</h3>
+        <p>Pushing boundaries in gaming and interactive digital media.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>The Visionary</h3>
+        <p>Elevating lifestyle content through refined storytelling.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>The Educator</h3>
+        <p>Transforming audiences through high-impact educational content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------------------------------------------------------
+     CONTACT
+--------------------------------------------------------- -->
+<section id="contact" class="fade">
+  <h2 style="font-size:40px;">Connect With Us</h2>
+  <h3 style="margin-bottom:40px;">Interested creators or brand partners — tell us who you are.</h3>
+
+  <form>
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="text" placeholder="Platforms & Links">
+    <textarea placeholder="Message"></textarea>
+    <button class="submit">Submit</button>
+  </form>
+</section>
+
+<!-- ---------------------------------------------------------
+     FOOTER
+--------------------------------------------------------- -->
+<footer>
+  © 2025 WRAITH MEDIA – Curating Influence. Creating Legacy.
+</footer>
+
+<!-- ---------------------------------------------------------
+     JAVASCRIPT (Smooth Fade & Scroll)
+--------------------------------------------------------- -->
+<script>
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add("visible");
+  });
+});
+document.querySelectorAll(".fade").forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
